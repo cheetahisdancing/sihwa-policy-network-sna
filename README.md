@@ -64,3 +64,14 @@ python sihwa_sna.py
 - Hagberg, A., Schult, D., & Swart, P. (2008). Exploring network structure, dynamics, and function using NetworkX. *Proceedings of SciPy 2008*.
 
 전체 자료 목록(국회 회의록 13건, 언론, 정부 자료)은 발표 팀 노션 페이지에 정리되어 있다.
+
+## 발표 슬라이드용 그림 (`slides/`)
+
+| 파일 | 쓰는 곳 |
+|---|---|
+| `fig1_period1_network.png` | 3페이지: 1기 정책네트워크 (환경청 배제 관계 포함) |
+| `fig2_period2_network.png` | 4페이지: 2기 정책네트워크, 대립 관계 ①~④ 번호 |
+| `fig3_period3_network.png` | 7페이지: 3기 정책네트워크 |
+| `p9_central_actor_shift.png`, `p9_openness_metrics.png` | 9페이지: 하향식 → 하이브리드 (`hybrid_figs.py`로 생성) |
+
+`slides/make_figs.py`는 김영종(2006) 표기법(△ 중앙부처, ○ 지자체, □ 기타)으로 시기별 그림을 그린다. 노드 위치는 논문 그림처럼 위계가 보이게 손으로 정했다.
