@@ -40,7 +40,7 @@ m = 'a1'
 figs['그림1_제1기_정책네트워크'] = head(404, '그림 1. 제1기 정책네트워크 (1985~1994)', m) + ''.join([
     path('M380 130V150H230V163'), path('M380 150H530V163'), path('M270 215H490'),
     path('M230 235V300'), path('M530 235V300'),
-    path('M150 215H190', dash=True), path('M140 320H165', dash=True), path('M680 300V215H571', dash=True),
+    path('M156 215H190', dash=True), path('M140 320H150', dash=True), path('M680 300V215H571', dash=True),
     path('M612 128H436', dash=True),
     f'<text x="524" y="120" text-anchor="middle" font-size="13" fill="{Q}">\'기초시설 먼저\' 요구 무시</text>',
     tri(640, 95, '환경청'),
@@ -53,7 +53,7 @@ figs['그림1_제1기_정책네트워크'] = head(404, '그림 1. 제1기 정책
 m = 'a2'
 figs['그림2_제2기_정책네트워크'] = head(464, '그림 2. 제2기 정책네트워크 (1995~2000)', m) + ''.join([
     path('M152 120H271', m), path('M90 100V60H460V83', m), path('M608 120H489', m),
-    path('M670 140V190H340V228', m), path('M300 155V230'), path('M150 250H230'), path('M370 250H390'),
+    path('M670 140V190H340V228', m), path('M300 155V230'), path('M156 250H230'), path('M370 250H390'),
     path('M610 250H530', dash=True), path('M300 272V358', m), path('M460 272V358', m),
     path('M370 380H390'), path('M190 380H230'), path('M670 270V380H532', dash=True),
     tri(300, 85, '건설교통부'), tri(460, 85, '환경부'),
@@ -72,7 +72,7 @@ figs['그림2_제2기_정책네트워크'] = head(464, '그림 2. 제2기 정책
 
 m = 'a3'
 figs['그림3_제3기_정책네트워크'] = head(454, '그림 3. 제3기 정책네트워크 (2001~2011)', m) + ''.join([
-    path('M173 140H250V370H310'), path('M380 155V228'), path('M410 120H578', m),
+    path('M173 140H215V370H310'), path('M380 155V228'), path('M410 120H574', m),
     path('M574 190H460V228'), path('M545 270H510'), path('M380 292V360'),
     path('M540 390H452', m), path('M640 290V370', dash=True), path('M202 390H308', m),
     tri(130, 85, '해양수산부'), tri(380, 85, '건설교통부'),
