@@ -1,17 +1,18 @@
 import subprocess, pathlib
 
 LN = '#222'; INK = '#111'; Q = '#555'
+C_CO = '#1f6fb4'; C_CF = '#d62728'; C_NE = '#f28e2b'
 FONT = "Noto Sans CJK KR, Noto Sans CJK SC, sans-serif"
-out = pathlib.Path(__file__).parent; out.mkdir(exist_ok=True)
+out = pathlib.Path('/home/claude/minutes/figs'); out.mkdir(exist_ok=True)
 
 def head(h, title, mid):
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 {h}" width="1520" height="{h*2}" font-family="{FONT}" font-size="17">
 <rect width="760" height="{h}" fill="#fff"/>
-<defs><marker id="{mid}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="{LN}"/></marker></defs>
+<defs><marker id="{mid}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="{C_CF}"/></marker></defs>
 <text x="24" y="30" font-size="19" font-weight="700" fill="{INK}">{title}</text>
-<line x1="590" y1="26" x2="660" y2="26" stroke="{LN}" stroke-width="1.25"/><text x="670" y="30" font-size="14" fill="{Q}">협력</text>
-<line x1="590" y1="44" x2="660" y2="44" stroke="{LN}" stroke-width="1.25" marker-start="url(#{mid})" marker-end="url(#{mid})"/><text x="670" y="48" font-size="14" fill="{Q}">대립</text>
-<line x1="590" y1="62" x2="660" y2="62" stroke="{LN}" stroke-width="1.25" stroke-dasharray="3 3"/><text x="670" y="66" font-size="14" fill="{Q}">중립</text>
+<line x1="590" y1="26" x2="660" y2="26" stroke="{C_CO}" stroke-width="1.8"/><text x="670" y="30" font-size="14" fill="{Q}">협력</text>
+<line x1="590" y1="44" x2="660" y2="44" stroke="{C_CF}" stroke-width="1.8" marker-start="url(#{mid})" marker-end="url(#{mid})"/><text x="670" y="48" font-size="14" fill="{Q}">대립</text>
+<line x1="590" y1="62" x2="660" y2="62" stroke="{C_NE}" stroke-width="1.8" stroke-dasharray="4 3"/><text x="670" y="66" font-size="14" fill="{Q}">중립</text>
 '''
 
 def tri(cx, y, label):
@@ -28,8 +29,9 @@ def el(cx, cy, label, ry=26, size=17):
 
 def path(d, mid=None, dash=False):
     a = f' marker-start="url(#{mid})" marker-end="url(#{mid})"' if mid else ''
-    s = ' stroke-dasharray="3 3"' if dash else ''
-    return f'<path d="{d}" fill="none" stroke="{LN}" stroke-width="1.25"{a}{s}/>'
+    s = ' stroke-dasharray="4 3"' if dash else ''
+    c = C_CF if mid else (C_NE if dash else C_CO)
+    return f'<path d="{d}" fill="none" stroke="{c}" stroke-width="1.8"{a}{s}/>'
 
 def note(y, t):
     return f'<text x="24" y="{y}" font-size="14" fill="{Q}">{t}</text>'
